@@ -5,54 +5,68 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#05060b">
 <title>Sword Cloud</title>
+<!-- إضافة خط Cairo لتحسين وضوح وجمال النصوص العربية -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#05060b;overflow:hidden;color:#eaf4ee;
-    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
-  .layer{position:fixed;inset:0;width:100%;height:100%;display:block}
-  #bg{background:linear-gradient(#090c16,#1a162e)}
-  #neb{opacity:.95}
-  #stars{animation:tw 5s ease-in-out infinite alternate}
-  @keyframes tw{from{opacity:.55}to{opacity:1}}
-  #glow{filter:blur(14px) saturate(1.3);mix-blend-mode:screen;opacity:.6;pointer-events:none}
-  #main{opacity:0;transition:opacity 2s ease}
-  #main.on{opacity:1}
-  #vig{pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
-
-  #cam{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;width:104px;height:78px;
-    object-fit:cover;border-radius:12px;border:1px solid rgba(255,214,120,.55);
-    box-shadow:0 4px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:3;transition:opacity .4s}
-  #cam.show{opacity:.9}
-  #toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
-    padding:8px 16px;border-radius:999px;background:rgba(10,12,20,.6);backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,214,120,.35);font-size:13px;
-    opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
-  #toast.show{opacity:1}
-
-  #ui{position:fixed;right:14px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;
-    flex-direction:column;gap:10px;opacity:0;transition:opacity .6s}
-  #ui.on{opacity:.7}
-  #ui button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,214,120,.4);
-    background:rgba(12,14,24,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    color:#ffe9b0;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
-  #ui button:active{transform:scale(.92);background:rgba(255,214,120,.2)}
-
-  #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:22px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(12,16,32,.55),rgba(3,4,8,.92));
-    z-index:5;transition:opacity .8s}
-  #intro.hide{opacity:0;pointer-events:none}
-  #intro h1{margin:0;font-size:clamp(34px,9vw,64px);font-weight:300;letter-spacing:.28em;direction:ltr;
-    background:linear-gradient(90deg,#6dff8a,#ffe27a,#ffb347);-webkit-background-clip:text;background-clip:text;
-    color:transparent;text-shadow:0 0 40px rgba(255,220,120,.25)}
-  #intro p{margin:0;max-width:340px;line-height:1.9;font-size:15px;color:#c9d8cf}
-  #start{padding:14px 44px;border-radius:999px;border:1px solid rgba(255,214,120,.7);
-    background:linear-gradient(180deg,rgba(255,214,120,.18),rgba(255,214,120,.05));color:#ffe9b0;
-    font-size:18px;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 30px rgba(255,214,120,.18)}
-  #start:active{transform:scale(.97)}
-  #gest{display:grid;grid-template-columns:repeat(4,auto);gap:6px 18px;font-size:13px;color:#9fb3a8;direction:ltr}
-  #status{min-height:18px;font-size:14px;line-height:1.8;color:#ffe9b0;max-width:340px}
-  #status.err{color:#ff9d9d}
-  #skip{background:none;border:none;color:#9fb3a8;font-size:14px;text-decoration:underline;cursor:pointer}
+html,body{margin:0;height:100%;background:#05060b;overflow:hidden;color:#eaf4ee;
+font-family:'Cairo', system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.layer{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bg{background:linear-gradient(#090c16,#1a162e)}
+#neb{opacity:.95}
+#stars{animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+#glow{filter:blur(14px) saturate(1.3);mix-blend-mode:screen;opacity:.6;pointer-events:none}
+#main{opacity:0;transition:opacity 2s ease}
+#main.on{opacity:1}
+#vig{pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
+#cam{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;width:104px;height:78px;
+object-fit:cover;border-radius:12px;border:1px solid rgba(255,214,120,.55);
+box-shadow:0 4px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:3;transition:opacity .4s}
+#cam.show{opacity:.9}
+#toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+padding:12px 24px;border-radius:999px;background:rgba(10,12,20,.85);backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,214,120,.4);font-size:15px;
+font-weight:600;color:#ffffff;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;
+box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+#toast.show{opacity:1}
+#ui{position:fixed;right:14px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;
+flex-direction:column;gap:10px;opacity:0;transition:opacity .6s}
+#ui.on{opacity:.7}
+#ui button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,214,120,.4);
+background:rgba(12,14,24,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+color:#ffe9b0;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+transition:all 0.2s ease}
+#ui button:active{transform:scale(.92);background:rgba(255,214,120,.2)}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:24px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(12,16,32,.75),rgba(3,4,8,.95));
+z-index:5;transition:opacity .8s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro h1{margin:0;font-size:clamp(36px,10vw,72px);font-weight:900;letter-spacing:.15em;direction:ltr;
+background:linear-gradient(90deg,#6dff8a,#ffe27a,#ffb347);-webkit-background-clip:text;background-clip:text;
+color:transparent;filter:drop-shadow(0 0 15px rgba(255,200,50,0.5)) drop-shadow(0 4px 8px rgba(0,0,0,0.6))}
+#intro p{margin:0;max-width:400px;line-height:1.8;font-size:18px;font-weight:600;color:#ffffff;
+text-shadow:0 2px 8px rgba(0,0,0,0.8)}
+#start{padding:16px 50px;border-radius:999px;border:1px solid rgba(255,214,120,.8);
+background:linear-gradient(180deg,rgba(255,214,120,.25),rgba(255,214,120,.08));color:#ffffff;
+font-size:20px;font-weight:700;letter-spacing:.05em;cursor:pointer;
+box-shadow:0 0 30px rgba(255,214,120,.3), 0 4px 15px rgba(0,0,0,0.4);
+transition:all 0.3s ease}
+#start:hover{background:linear-gradient(180deg,rgba(255,214,120,.4),rgba(255,214,120,.15));
+box-shadow:0 0 40px rgba(255,214,120,.5), 0 6px 20px rgba(0,0,0,0.5);transform:translateY(-2px)}
+#start:active{transform:scale(.97) translateY(0)}
+#gest{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;font-size:15px;color:#ffffff;
+direction:rtl;width:100%;max-width:380px}
+#gest span{background:rgba(255,255,255,0.07);padding:10px 14px;border-radius:12px;
+border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+font-weight:600;text-align:center;transition:background 0.3s ease}
+#gest span:hover{background:rgba(255,255,255,0.15)}
+#status{min-height:24px;font-size:16px;font-weight:600;line-height:1.6;color:#ffe9b0;
+max-width:400px;text-shadow:0 2px 4px rgba(0,0,0,0.8)}
+#status.err{color:#ff6b6b;font-weight:700}
+#skip{background:none;border:none;color:#a0c4ff;font-size:15px;font-weight:600;
+text-decoration:underline;text-underline-offset:4px;cursor:pointer;transition:color 0.3s}
+#skip:hover{color:#ffffff}
 </style>
 </head>
 <body>
@@ -64,453 +78,433 @@
 <div id="vig" class="layer"></div>
 <video id="cam" playsinline muted autoplay></video>
 <div id="toast"></div>
-
 <div id="ui">
-  <button id="bMode" title="mode">A</button>
-  <button id="bTheme" title="theme">✦</button>
-  <button id="bFlip" title="flip camera">⟲</button>
-  <button id="bPrev" title="camera preview">◉</button>
-  <button id="bShot" title="screenshot">⌬</button>
-  <button id="bFull" title="fullscreen">⛶</button>
+<button id="bMode" title="mode">A</button>
+<button id="bTheme" title="theme">✦</button>
+<button id="bFlip" title="flip camera">⟲</button>
+<button id="bPrev" title="camera preview">◉</button>
+<button id="bShot" title="screenshot">⌬</button>
+<button id="bFull" title="fullscreen">⛶</button>
 </div>
-
 <div id="intro">
-  <h1>SWORD CLOUD</h1>
-  <p>سرب سيوف ضوئية يتحرك مع يدك.<br>اسمح بالكاميرا ثم ارفع يدك أمامها.</p>
-  <div id="gest">
-    <span>✋ ring</span><span>✊ sphere</span><span>☝️ KASEM</span><span>✌️ heart</span>
-    <span>🤟 cube</span><span>🤘 rain</span><span>🫶 I LOVE YOU</span><span>👋 stream</span>
-  </div>
-  <button id="start">ابدأ</button>
-  <div id="status"></div>
-  <button id="skip" style="display:none">متابعة بدون كاميرا (باللمس)</button>
+<h1>SWORD CLOUD</h1>
+<p>سرب سيوف ضوئية يتحرك مع يدك.<br>اسمح بالكاميرا ثم ارفع يدك أمامها.</p>
+<div id="gest">
+<span>✋ ring</span><span>✊ sphere</span><span>☝️ KASEM</span><span>✌️ heart</span>
+<span>🤟 cube</span><span>🤘 rain</span><span>🫶 I LOVE YOU</span><span>👋 stream</span>
 </div>
-
+<button id="start">ابدأ</button>
+<div id="status"></div>
+<button id="skip" style="display:none">متابعة بدون كاميرا (باللمس)</button>
+</div>
 <script type="module">
 /* ===================================================================
-   Sword Cloud - Web edition (يعمل على الهاتف والكمبيوتر)
-   =================================================================== */
+Sword Cloud - Web edition (يعمل على الهاتف والكمبيوتر)
+=================================================================== */
 const MP_VER = "0.10.14";
 const MP_URLS = [
-  `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`,
-  `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/+esm`,
+`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`,
+`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/+esm`,
 ];
 const MP_WASM  = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`;
 const MP_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-
 const MODES = ["ring","sphere","stream","rain","heart","cube","text","love"];
 const TEXT = "KASEM", LOVE = "I LOVE YOU";
 const THEMES = {
-  emerald:{pal:[[90,255,70],[255,235,40],[255,150,40]],top:[9,12,22],bot:[26,22,46],neb:[20,45,70]},
-  royal:  {pal:[[255,200,40],[255,230,130],[255,150,30]],top:[10,10,12],bot:[26,22,30],neb:[90,50,30]},
-  aurora: {pal:[[60,240,255],[150,90,255],[255,70,200]],top:[10,10,30],bot:[40,20,60],neb:[70,30,110]},
-  crimson:{pal:[[255,70,110],[255,40,60],[255,190,40]],top:[16,8,10],bot:[40,14,22],neb:[100,20,30]},
+emerald:{pal:[[90,255,70],[255,235,40],[255,150,40]],top:[9,12,22],bot:[26,22,46],neb:[20,45,70]},
+royal:  {pal:[[255,200,40],[255,230,130],[255,150,30]],top:[10,10,12],bot:[26,22,30],neb:[90,50,30]},
+aurora: {pal:[[60,240,255],[150,90,255],[255,70,200]],top:[10,10,30],bot:[40,20,60],neb:[70,30,110]},
+crimson:{pal:[[255,70,110],[255,40,60],[255,190,40]],top:[16,8,10],bot:[40,14,22],neb:[100,20,30]},
 };
 const THEME_ORDER = ["emerald","royal","aurora","crimson"];
 const SHADES = [0.45,0.75,1.0];
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || innerWidth < 700;
 const params = new URLSearchParams(location.search);
 const N = parseInt(params.get("n")) || (isMobile ? 2200 : 3200);
-
 const $ = id => document.getElementById(id);
 const main = $("main"), glow = $("glow"), nebC = $("neb"), starsC = $("stars"), bgEl = $("bg");
 const ctx = main.getContext("2d"), gctx = glow.getContext("2d"), nctx = nebC.getContext("2d");
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
 const rand = (a=0,b=1) => a + Math.random()*(b-a);
 function gauss(){ let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
-
 /* ---------- محرك الجسيمات ---------- */
 class Swarm {
-  constructor(n){
-    this.n = n;
-    const f = () => new Float32Array(n), f3 = () => new Float32Array(n*3);
-    this.pos=f3(); this.vel=f3(); this.dir=f3(); this.u=f3(); this.jit=f3();
-    this.cube=f3(); this.cubeN=f3();
-    this.phase=f(); this.k=f(); this.speed=f(); this.col=new Uint8Array(n);
-    this.lvl=new Uint8Array(n); this.ax=f(); this.ay=f(); this.ex=f(); this.ey=f();
-    const g = (1+Math.sqrt(5))*Math.PI;
-    for(let i=0;i<n;i++){
-      const ph = Math.acos(1-2*(i+.5)/n), th = g*(i+.5);
-      const ux=Math.sin(ph)*Math.cos(th), uy=Math.cos(ph), uz=Math.sin(ph)*Math.sin(th);
-      this.u[i*3]=ux; this.u[i*3+1]=uy; this.u[i*3+2]=uz;
-      this.pos[i*3]=ux*.3+gauss()*.05; this.pos[i*3+1]=uy*.3+gauss()*.05; this.pos[i*3+2]=uz*.3+gauss()*.05;
-      this.dir[i*3]=ux; this.dir[i*3+1]=uy; this.dir[i*3+2]=uz;
-      for(let c=0;c<3;c++) this.jit[i*3+c]=gauss();
-      this.phase[i]=rand(0,Math.PI*2); this.k[i]=Math.random(); this.speed[i]=rand(.8,1.9);
-      const r=Math.random(); this.col[i]= r<.5?0:(r<.8?1:2);
-      // مكعب: وجوه + حواف
-      const axis=(Math.random()*3)|0, sign=Math.random()<.5?-1:1;
-      let cx=rand(-1,1), cy=rand(-1,1), cz=rand(-1,1), nx=0, ny=0, nz=0;
-      const cc=[cx,cy,cz]; cc[axis]=sign;
-      const nn=[0,0,0]; nn[axis]=sign;
-      const ref = axis===1 ? [1,0,0] : [0,1,0];
-      let tn=[nn[1]*ref[2]-nn[2]*ref[1], nn[2]*ref[0]-nn[0]*ref[2], nn[0]*ref[1]-nn[1]*ref[0]];
-      if(Math.random()<.30){
-        const fr=(Math.random()*3)|0;
-        for(let c=0;c<3;c++) cc[c]=Math.random()<.5?-1:1;
-        cc[fr]=rand(-1,1); tn=[0,0,0]; tn[fr]=1;
-      }
-      for(let c=0;c<3;c++){ this.cube[i*3+c]=cc[c]; this.cubeN[i*3+c]=tn[c]; }
-    }
-    this.texts = { text:this.buildText(TEXT,560), love:this.buildText(LOVE,700) };
-    // غبار
-    this.dm=160; this.dust=new Float32Array(this.dm*3); this.dvel=new Float32Array(this.dm*3); this.dph=new Float32Array(this.dm);
-    for(let i=0;i<this.dm;i++){
-      this.dust[i*3]=rand(-2.2,2.2); this.dust[i*3+1]=rand(-1.4,1.4); this.dust[i*3+2]=rand(-1,1.6);
-      this.dvel[i*3]=gauss()*.03; this.dvel[i*3+1]=rand(.03,.12); this.dph[i]=rand(0,6.28);
-    }
-    this.hx=0; this.hy=0; this.hist=[]; for(let i=0;i<60;i++) this.hist.push([0,0]);
-    this.t=0; this.glow=.5; this.mode="ring"; this.waves=[];
-    this.theme="emerald"; const T=THEMES.emerald;
-    this.pal=T.pal.map(a=>a.slice()); this.top=T.top.slice(); this.bot=T.bot.slice(); this.neb=T.neb.slice();
-    this.bx=1.6; this.by=1.4;
-  }
-  buildText(text, targetPx){
-    const W=900,H=260, c=document.createElement("canvas"); c.width=W; c.height=H;
-    const x=c.getContext("2d");
-    x.font='900 200px "Arial Black",Impact,Arial,sans-serif';
-    const m=x.measureText(text).width, size=200*targetPx/m;
-    x.font=`900 ${size}px "Arial Black",Impact,Arial,sans-serif`;
-    x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#fff"; x.strokeStyle="#fff"; x.lineWidth=size*.06;
-    x.fillText(text,W/2,H/2); x.strokeText(text,W/2,H/2);
-    const d=x.getImageData(0,0,W,H).data, xs=[], ys=[];
-    for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++) if(d[(yy*W+xx)*4+3]>128){ xs.push(xx); ys.push(yy); }
-    const out=new Float32Array(this.n*3);
-    for(let i=0;i<this.n;i++){
-      const j=(Math.random()*xs.length)|0;
-      out[i*3]=(xs[j]-W/2)/W*2.8; out[i*3+1]=-(ys[j]-H/2)/W*2.8; out[i*3+2]=gauss()*.015;
-    }
-    return out;
-  }
-  cycleTheme(){ this.theme=THEME_ORDER[(THEME_ORDER.indexOf(this.theme)+1)%THEME_ORDER.length]; return this.theme; }
-
-  update(mode, hx, hy, openness, dt){
-    const n=this.n, P=this.pos, V=this.vel, D=this.dir, U=this.u, J=this.jit, K=this.k, PH=this.phase;
-    this.t+=dt; const t=this.t;
-    const a=Math.min(1,dt*9);
-    this.hx+=(hx-this.hx)*a; this.hy+=(hy-this.hy)*a;
-    this.hist.unshift([this.hx,this.hy]); if(this.hist.length>60) this.hist.pop();
-    const cx=this.hx, cy=this.hy;
-
-    if(mode!==this.mode){
-      for(let i=0;i<n;i++){
-        const i3=i*3; let rx=P[i3]-cx, ry=P[i3+1]-cy, rz=P[i3+2];
-        const l=Math.hypot(rx,ry,rz)+1e-9, s=(.6+.9*K[i])/l;
-        V[i3]+=rx*s+J[i3]*.25; V[i3+1]+=ry*s+J[i3+1]*.25; V[i3+2]+=rz*s+J[i3+2]*.25;
-      }
-      this.waves.push([t,cx,cy]);
-      if(mode==="rain") for(let i=0;i<n;i++){ const i3=i*3; P[i3]=rand(-this.bx,this.bx); P[i3+1]=rand(-this.by,this.by); P[i3+2]=rand(-.7,.9); }
-    }
-    this.mode=mode;
-
-    const tp = THEMES[(mode==="heart"||mode==="love")?"crimson":this.theme], ra=Math.min(1,dt*2.5);
-    for(let c=0;c<3;c++){
-      for(let q=0;q<3;q++) this.pal[c][q]+=(tp.pal[c][q]-this.pal[c][q])*ra;
-      this.top[c]+=(tp.top[c]-this.top[c])*ra; this.bot[c]+=(tp.bot[c]-this.bot[c])*ra; this.neb[c]+=(tp.neb[c]-this.neb[c])*ra;
-    }
-
-    let ks=0, damp=0;
-    const dd=Math.min(1,dt*9);
-    const set=(i3,tx,ty,tz,dx,dy,dz)=>{
-      // نابض + تخميد
-      V[i3]+=((tx-P[i3])*ks-V[i3]*damp)*dt; V[i3+1]+=((ty-P[i3+1])*ks-V[i3+1]*damp)*dt; V[i3+2]+=((tz-P[i3+2])*ks-V[i3+2]*damp)*dt;
-      P[i3]+=V[i3]*dt; P[i3+1]+=V[i3+1]*dt; P[i3+2]+=V[i3+2]*dt;
-      // اتجاه الإبرة (تنعيم)
-      const l=Math.hypot(dx,dy,dz)+1e-9; dx/=l; dy/=l; dz/=l;
-      let nx=D[i3]+(dx-D[i3])*dd, ny=D[i3+1]+(dy-D[i3+1])*dd, nz=D[i3+2]+(dz-D[i3+2])*dd;
-      const m=Math.hypot(nx,ny,nz)+1e-9; D[i3]=nx/m; D[i3+1]=ny/m; D[i3+2]=nz/m;
-    };
-    const rotY=(x,z,c,s)=>[x*c+z*s, -x*s+z*c];
-
-    if(mode==="ring"){
-      ks=14; damp=5.5;
-      const R=(.32+.70*openness)*(1+.04*Math.sin(t*2.2)), c=Math.cos(t*.35), s=Math.sin(t*.35);
-      for(let i=0;i<n;i++){
-        const i3=i*3, wob=.88+.12*Math.sin(PH[i]*3+t*2);
-        const [rx,rz]=rotY(U[i3],U[i3+2],c,s), ry=U[i3+1], r=R*wob;
-        set(i3, cx+rx*r, cy+ry*r, rz*r, rx,ry,rz);
-      }
-    } else if(mode==="sphere"){
-      ks=20; damp=6.5;
-      const R=.40*(1+.03*Math.sin(t*3)), c=Math.cos(t*1.1), s=Math.sin(t*1.1);
-      const ax=.35, ay=1, az=.2, al=Math.hypot(ax,ay,az), AX=ax/al, AY=ay/al, AZ=az/al;
-      const cr=Math.cos(.5), sr=Math.sin(.5), c3=Math.cos(t*.3), s3=Math.sin(t*.3);
-      for(let i=0;i<n;i++){
-        const i3=i*3;
-        if(K[i]>.90){ // حلقة تدور حول الكرة
-          const ang=PH[i]+t*1.6, ca=Math.cos(ang), sa=Math.sin(ang);
-          let px=.68*ca+J[i3]*.012, py=J[i3+1]*.012, pz=.68*sa+J[i3+2]*.012, tx=-sa, ty=0, tz=ca;
-          [px,pz]=rotY(px,pz,c3,s3); [tx,tz]=rotY(tx,tz,c3,s3);
-          let py2=py*cr-pz*sr, pz2=py*sr+pz*cr; let ty2=ty*cr-tz*sr, tz2=ty*sr+tz*cr;
-          set(i3, cx+px, cy+py2, pz2, tx, ty2, tz2);
-        } else {
-          const [bx,bz]=rotY(U[i3],U[i3+2],c,s), by=U[i3+1];
-          set(i3, cx+bx*R, cy+by*R, bz*R, by*AZ-bz*AY, bz*AX-bx*AZ, bx*AY-by*AX);
-        }
-      }
-    } else if(mode==="stream"){
-      ks=9; damp=3.8; const H=this.hist;
-      for(let i=0;i<n;i++){
-        const i3=i*3, h=H[Math.floor(K[i]*(H.length-1))];
-        const wave=Math.sin(PH[i]+t*3.2+K[i]*9)*(.03+.10*K[i]);
-        const sp=Math.hypot(V[i3],V[i3+1],V[i3+2]);
-        set(i3, h[0]+J[i3]*.05*(.3+K[i]), h[1]+wave+J[i3+1]*.03, J[i3+2]*.18,
-            sp>.15?V[i3]:1, sp>.15?V[i3+1]:0, sp>.15?V[i3+2]:0);
-      }
-    } else if(mode==="heart"){
-      ks=18; damp=6.5;
-      const sc=.75*(1+.06*Math.sin(t*6))/17, ang=.45*Math.sin(t*.8), c=Math.cos(ang), s=Math.sin(ang);
-      for(let i=0;i<n;i++){
-        const i3=i*3, tt=PH[i], fill=.25+.75*Math.sqrt(K[i]);
-        const hx=16*Math.pow(Math.sin(tt),3);
-        const hy=13*Math.cos(tt)-5*Math.cos(2*tt)-2*Math.cos(3*tt)-Math.cos(4*tt)+2.5;
-        const [px,pz]=rotY(hx*fill*sc, J[i3+2]*.10*fill, c, s), py=hy*fill*sc;
-        set(i3, cx+px, cy+py, pz, px,py,pz);
-      }
-    } else if(mode==="cube"){
-      ks=18; damp=6.5;
-      const c1=Math.cos(t*.7), s1=Math.sin(t*.7), c2=Math.cos(t*.45), s2=Math.sin(t*.45);
-      const rot=(x,y,z)=>{ let [a1,b1]=rotY(x,z,c1,s1); return [a1, y*c2-b1*s2, y*s2+b1*c2]; };
-      for(let i=0;i<n;i++){
-        const i3=i*3, p=rot(this.cube[i3]*.42,this.cube[i3+1]*.42,this.cube[i3+2]*.42), q=rot(this.cubeN[i3],this.cubeN[i3+1],this.cubeN[i3+2]);
-        set(i3, cx+p[0], cy+p[1], p[2], q[0],q[1],q[2]);
-      }
-    } else if(mode==="text"||mode==="love"){
-      ks=24; damp=7.5; const T=this.texts[mode];
-      for(let i=0;i<n;i++){
-        const i3=i*3, ang=.6+.3*Math.sin(PH[i]);
-        set(i3, cx+T[i3], cy+T[i3+1], T[i3+2], Math.cos(ang), Math.sin(ang), 0);
-      }
-    } else { // rain
-      const sc=this.by/1.5;
-      for(let i=0;i<n;i++){
-        const i3=i*3;
-        V[i3]+=(0-V[i3])*Math.min(1,dt*4); V[i3+1]+=(this.speed[i]*1.15*sc-V[i3+1])*Math.min(1,dt*4); V[i3+2]+=(0-V[i3+2])*Math.min(1,dt*4);
-        P[i3]+=V[i3]*dt; P[i3+1]+=V[i3+1]*dt; P[i3+2]+=V[i3+2]*dt;
-        if(P[i3+1]>this.by){ P[i3+1]=-this.by; P[i3]=rand(-this.bx,this.bx); P[i3+2]=rand(-.7,.9); }
-        D[i3]+=(0-D[i3])*dd; D[i3+1]+=(1-D[i3+1])*dd; D[i3+2]+=(0-D[i3+2])*dd;
-        const m=Math.hypot(D[i3],D[i3+1],D[i3+2])+1e-9; D[i3]/=m; D[i3+1]/=m; D[i3+2]/=m;
-      }
-    }
-    const goal={ring:.35,sphere:.7,stream:.4,rain:.55,heart:.6,cube:.6,text:.6,love:.6}[mode];
-    this.glow+=(goal-this.glow)*Math.min(1,dt*4);
-    for(let i=0;i<this.dm;i++){
-      const i3=i*3; this.dust[i3]+=this.dvel[i3]*dt+Math.sin(this.dph[i]+t*.4)*.002; this.dust[i3+1]+=this.dvel[i3+1]*dt;
-      if(this.dust[i3+1]>1.5*this.by/1.4) this.dust[i3+1]=-1.5*this.by/1.4;
-    }
-  }
-
-  render(W,H,dpr,cursor){
-    const t=this.t, mode=this.mode, n=this.n, P=this.pos, D=this.dir, pal=this.pal;
-    const F=1.25*Math.min(H,W*.8), cam=3;
-    const camx=.10*this.hx+.04*Math.sin(t*.3), camy=.05*this.hy;
-    const fade={ring:.35,sphere:.25,stream:.55,rain:.30,heart:.30,cube:.30,text:.25,love:.25}[mode];
-    ctx.globalCompositeOperation="destination-out";
-    ctx.fillStyle=`rgba(0,0,0,${1-fade})`; ctx.fillRect(0,0,W,H);
-    ctx.globalCompositeOperation="lighter";
-
-    const isRain=mode==="rain";
-    const L={ring:.085,sphere:.10,heart:.07,cube:.09,text:.05,love:.05}[mode]||.06, half=isRain?0:L/2;
-    const gain=(mode==="heart"||mode==="cube"||mode==="text"||mode==="love")?2:1.2;
-    const thick=(isRain?2:1)*dpr, hw=W/2, hh=H/2;
-    const bucket=new Int8Array(n);
-    for(let i=0;i<n;i++){
-      const i3=i*3, x=P[i3], y=P[i3+1], z=P[i3+2], dx=D[i3], dy=D[i3+1], dz=D[i3+2];
-      let hX,hY,hZ,tX,tY,tZ;
-      if(isRain){ hX=x;hY=y;hZ=z; tX=x-dx*.14;tY=y-dy*.14;tZ=z-dz*.14; }
-      else { hX=x+dx*half;hY=y+dy*half;hZ=z+dz*half; tX=x-dx*half;tY=y-dy*half;tZ=z-dz*half; }
-      const d1=Math.max(cam+tZ,.3), d2=Math.max(cam+hZ,.3), d=Math.max(cam+z,.3);
-      this.ax[i]=(tX-camx)/d1*F+hw; this.ay[i]=-(tY-camy)/d1*F+hh;
-      this.ex[i]=(hX-camx)/d2*F+hw; this.ey[i]=-(hY-camy)/d2*F+hh;
-      let lv=clamp(Math.floor((3.6-d)*gain),0,2);
-      if(Math.sin(this.phase[i]*1.7+t*5+this.k[i]*20)>.95) lv=3;
-      bucket[i]=(isRain&&this.k[i]>=.28)?-1:this.col[i]*4+lv;
-    }
-    ctx.lineCap="round";
-    for(let b=0;b<12;b++){
-      const ci=b>>2, li=b&3, c=pal[ci];
-      let r,g,bl, lw=thick;
-      if(li===3){ r=c[0]*.65+235*.35; g=c[1]*.65+245*.35; bl=c[2]*.65+255*.35; lw=thick+dpr; }
-      else { const s=SHADES[li]; r=c[0]*s; g=c[1]*s; bl=c[2]*s; }
-      ctx.strokeStyle=`rgb(${r|0},${g|0},${bl|0})`; ctx.lineWidth=lw; ctx.beginPath();
-      for(let i=0;i<n;i++) if(bucket[i]===b){ ctx.moveTo(this.ax[i],this.ay[i]); ctx.lineTo(this.ex[i],this.ey[i]); }
-      ctx.stroke();
-    }
-    if(isRain){ // حارس السيف
-      ctx.lineWidth=2*dpr;
-      for(let ci=0;ci<3;ci++){
-        const c=pal[ci]; ctx.strokeStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`; ctx.beginPath();
-        for(let i=0;i<n;i++){
-          if(this.col[i]!==ci||this.k[i]>=.28) continue;
-          const i3=i*3, gz=P[i3+2]-D[i3+2]*.03, dd=Math.max(cam+gz,.3), gx=P[i3]-D[i3]*.03, gy=P[i3+1]-D[i3+1]*.03;
-          const sy=-(gy-camy)/dd*F+hh, s1=(gx-.035-camx)/dd*F+hw, s2=(gx+.035-camx)/dd*F+hw;
-          ctx.moveTo(s1,sy); ctx.lineTo(s2,sy);
-        }
-        ctx.stroke();
-      }
-    }
-    // غبار لامع
-    const c1=pal[1];
-    for(let i=0;i<this.dm;i++){
-      const i3=i*3, dd=Math.max(cam+this.dust[i3+2],.3);
-      const x=(this.dust[i3]-camx)/dd*F+hw, y=-(this.dust[i3+1]-camy)/dd*F+hh;
-      const tw=.45+.55*Math.pow(Math.sin(this.dph[i]+t*2),2), s=(this.dust[i3+2]>.7?2.4:1.4)*dpr;
-      ctx.fillStyle=`rgba(${(c1[0]*.55+70)|0},${(c1[1]*.55+70)|0},${(c1[2]*.55+70)|0},${tw})`;
-      ctx.fillRect(x,y,s,s);
-    }
-    // موجات الصدمة
-    this.waves=this.waves.filter(w=>t-w[0]<1.4);
-    for(const w of this.waves){
-      const age=t-w[0], k=Math.pow(Math.max(0,1-age/1.4),1.5), r=age*620*(H/720);
-      const dd=3, sx=(w[1]-camx)/dd*F+hw, sy=-(w[2]-camy)/dd*F+hh;
-      ctx.strokeStyle=`rgba(${(c1[0]*.9+25)|0},${(c1[1]*.9+25)|0},${(c1[2]*.9+25)|0},${k})`;
-      ctx.lineWidth=2*dpr; ctx.beginPath(); ctx.arc(sx,sy,r,0,6.2832); ctx.stroke();
-      ctx.lineWidth=dpr; ctx.globalAlpha=.45; ctx.beginPath(); ctx.arc(sx,sy,r*.82,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
-    }
-    // مؤشر اليد
-    if(cursor){
-      const dd=3, sx=(this.hx-camx)/dd*F+hw, sy=-(this.hy-camy)/dd*F+hh;
-      ctx.strokeStyle=`rgba(${c1[0]|0},${c1[1]|0},${c1[2]|0},.5)`; ctx.lineWidth=dpr;
-      ctx.beginPath(); ctx.arc(sx,sy,(15+3*Math.sin(t*4))*dpr,0,6.2832); ctx.stroke();
-      ctx.fillStyle="rgba(200,225,245,.9)"; ctx.beginPath(); ctx.arc(sx,sy,2*dpr,0,6.2832); ctx.fill();
-    }
-    ctx.globalCompositeOperation="source-over";
-    // التوهج
-    gctx.clearRect(0,0,glow.width,glow.height);
-    gctx.drawImage(main,0,0,glow.width,glow.height);
-    glow.style.opacity=clamp(.40+.75*this.glow,0,1);
-  }
+constructor(n){
+this.n = n;
+const f = () => new Float32Array(n), f3 = () => new Float32Array(n*3);
+this.pos=f3(); this.vel=f3(); this.dir=f3(); this.u=f3(); this.jit=f3();
+this.cube=f3(); this.cubeN=f3();
+this.phase=f(); this.k=f(); this.speed=f(); this.col=new Uint8Array(n);
+this.lvl=new Uint8Array(n); this.ax=f(); this.ay=f(); this.ex=f(); this.ey=f();
+const g = (1+Math.sqrt(5))*Math.PI;
+for(let i=0;i<n;i++){
+const ph = Math.acos(1-2*(i+.5)/n), th = g*(i+.5);
+const ux=Math.sin(ph)*Math.cos(th), uy=Math.cos(ph), uz=Math.sin(ph)*Math.sin(th);
+this.u[i*3]=ux; this.u[i*3+1]=uy; this.u[i*3+2]=uz;
+this.pos[i*3]=ux*.3+gauss()*.05; this.pos[i*3+1]=uy*.3+gauss()*.05; this.pos[i*3+2]=uz*.3+gauss()*.05;
+this.dir[i*3]=ux; this.dir[i*3+1]=uy; this.dir[i*3+2]=uz;
+for(let c=0;c<3;c++) this.jit[i*3+c]=gauss();
+this.phase[i]=rand(0,Math.PI*2); this.k[i]=Math.random(); this.speed[i]=rand(.8,1.9);
+const r=Math.random(); this.col[i]= r<.5?0:(r<.8?1:2);
+// مكعب: وجوه + حواف
+const axis=(Math.random()*3)|0, sign=Math.random()<.5?-1:1;
+let cx=rand(-1,1), cy=rand(-1,1), cz=rand(-1,1), nx=0, ny=0, nz=0;
+const cc=[cx,cy,cz]; cc[axis]=sign;
+const nn=[0,0,0]; nn[axis]=sign;
+const ref = axis===1 ? [1,0,0] : [0,1,0];
+let tn=[nn[1]*ref[2]-nn[2]*ref[1], nn[2]*ref[0]-nn[0]*ref[2], nn[0]*ref[1]-nn[1]*ref[0]];
+if(Math.random()<.30){
+const fr=(Math.random()*3)|0;
+for(let c=0;c<3;c++) cc[c]=Math.random()<.5?-1:1;
+cc[fr]=rand(-1,1); tn=[0,0,0]; tn[fr]=1;
 }
-
+for(let c=0;c<3;c++){ this.cube[i*3+c]=cc[c]; this.cubeN[i*3+c]=tn[c]; }
+}
+this.texts = { text:this.buildText(TEXT,560), love:this.buildText(LOVE,700) };
+// غبار
+this.dm=160; this.dust=new Float32Array(this.dm*3); this.dvel=new Float32Array(this.dm*3); this.dph=new Float32Array(this.dm);
+for(let i=0;i<this.dm;i++){
+this.dust[i*3]=rand(-2.2,2.2); this.dust[i*3+1]=rand(-1.4,1.4); this.dust[i*3+2]=rand(-1,1.6);
+this.dvel[i*3]=gauss()*.03; this.dvel[i*3+1]=rand(.03,.12); this.dph[i]=rand(0,6.28);
+}
+this.hx=0; this.hy=0; this.hist=[]; for(let i=0;i<60;i++) this.hist.push([0,0]);
+this.t=0; this.glow=.5; this.mode="ring"; this.waves=[];
+this.theme="emerald"; const T=THEMES.emerald;
+this.pal=T.pal.map(a=>a.slice()); this.top=T.top.slice(); this.bot=T.bot.slice(); this.neb=T.neb.slice();
+this.bx=1.6; this.by=1.4;
+}
+buildText(text, targetPx){
+const W=900,H=260, c=document.createElement("canvas"); c.width=W; c.height=H;
+const x=c.getContext("2d");
+x.font='900 200px "Arial Black",Impact,Arial,sans-serif';
+const m=x.measureText(text).width, size=200*targetPx/m;
+x.font=`900 ${size}px "Arial Black",Impact,Arial,sans-serif`;
+x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#fff"; x.strokeStyle="#fff"; x.lineWidth=size*.06;
+x.fillText(text,W/2,H/2); x.strokeText(text,W/2,H/2);
+const d=x.getImageData(0,0,W,H).data, xs=[], ys=[];
+for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++) if(d[(yy*W+xx)*4+3]>128){ xs.push(xx); ys.push(yy); }
+const out=new Float32Array(this.n*3);
+for(let i=0;i<this.n;i++){
+const j=(Math.random()*xs.length)|0;
+out[i*3]=(xs[j]-W/2)/W*2.8; out[i*3+1]=-(ys[j]-H/2)/W*2.8; out[i*3+2]=gauss()*.015;
+}
+return out;
+}
+cycleTheme(){ this.theme=THEME_ORDER[(THEME_ORDER.indexOf(this.theme)+1)%THEME_ORDER.length]; return this.theme; }
+update(mode, hx, hy, openness, dt){
+const n=this.n, P=this.pos, V=this.vel, D=this.dir, U=this.u, J=this.jit, K=this.k, PH=this.phase;
+this.t+=dt; const t=this.t;
+const a=Math.min(1,dt*9);
+this.hx+=(hx-this.hx)*a; this.hy+=(hy-this.hy)*a;
+this.hist.unshift([this.hx,this.hy]); if(this.hist.length>60) this.hist.pop();
+const cx=this.hx, cy=this.hy;
+if(mode!==this.mode){
+for(let i=0;i<n;i++){
+const i3=i*3; let rx=P[i3]-cx, ry=P[i3+1]-cy, rz=P[i3+2];
+const l=Math.hypot(rx,ry,rz)+1e-9, s=(.6+.9*K[i])/l;
+V[i3]+=rx*s+J[i3]*.25; V[i3+1]+=ry*s+J[i3+1]*.25; V[i3+2]+=rz*s+J[i3+2]*.25;
+}
+this.waves.push([t,cx,cy]);
+if(mode==="rain") for(let i=0;i<n;i++){ const i3=i*3; P[i3]=rand(-this.bx,this.bx); P[i3+1]=rand(-this.by,this.by); P[i3+2]=rand(-.7,.9); }
+}
+this.mode=mode;
+const tp = THEMES[(mode==="heart"||mode==="love")?"crimson":this.theme], ra=Math.min(1,dt*2.5);
+for(let c=0;c<3;c++){
+for(let q=0;q<3;q++) this.pal[c][q]+=(tp.pal[c][q]-this.pal[c][q])*ra;
+this.top[c]+=(tp.top[c]-this.top[c])*ra; this.bot[c]+=(tp.bot[c]-this.bot[c])*ra; this.neb[c]+=(tp.neb[c]-this.neb[c])*ra;
+}
+let ks=0, damp=0;
+const dd=Math.min(1,dt*9);
+const set=(i3,tx,ty,tz,dx,dy,dz)=>{
+// نابض + تخميد
+V[i3]+=((tx-P[i3])*ks-V[i3]*damp)*dt; V[i3+1]+=((ty-P[i3+1])*ks-V[i3+1]*damp)*dt; V[i3+2]+=((tz-P[i3+2])*ks-V[i3+2]*damp)*dt;
+P[i3]+=V[i3]*dt; P[i3+1]+=V[i3+1]*dt; P[i3+2]+=V[i3+2]*dt;
+// اتجاه الإبرة (تنعيم)
+const l=Math.hypot(dx,dy,dz)+1e-9; dx/=l; dy/=l; dz/=l;
+let nx=D[i3]+(dx-D[i3])*dd, ny=D[i3+1]+(dy-D[i3+1])*dd, nz=D[i3+2]+(dz-D[i3+2])*dd;
+const m=Math.hypot(nx,ny,nz)+1e-9; D[i3]=nx/m; D[i3+1]=ny/m; D[i3+2]=nz/m;
+};
+const rotY=(x,z,c,s)=>[x*c+z*s, -x*s+z*c];
+if(mode==="ring"){
+ks=14; damp=5.5;
+const R=(.32+.70*openness)*(1+.04*Math.sin(t*2.2)), c=Math.cos(t*.35), s=Math.sin(t*.35);
+for(let i=0;i<n;i++){
+const i3=i*3, wob=.88+.12*Math.sin(PH[i]*3+t*2);
+const [rx,rz]=rotY(U[i3],U[i3+2],c,s), ry=U[i3+1], r=R*wob;
+set(i3, cx+rx*r, cy+ry*r, rz*r, rx,ry,rz);
+}
+} else if(mode==="sphere"){
+ks=20; damp=6.5;
+const R=.40*(1+.03*Math.sin(t*3)), c=Math.cos(t*1.1), s=Math.sin(t*1.1);
+const ax=.35, ay=1, az=.2, al=Math.hypot(ax,ay,az), AX=ax/al, AY=ay/al, AZ=az/al;
+const cr=Math.cos(.5), sr=Math.sin(.5), c3=Math.cos(t*.3), s3=Math.sin(t*.3);
+for(let i=0;i<n;i++){
+const i3=i*3;
+if(K[i]>.90){ // حلقة تدور حول الكرة
+const ang=PH[i]+t*1.6, ca=Math.cos(ang), sa=Math.sin(ang);
+let px=.68*ca+J[i3]*.012, py=J[i3+1]*.012, pz=.68*sa+J[i3+2]*.012, tx=-sa, ty=0, tz=ca;
+[px,pz]=rotY(px,pz,c3,s3); [tx,tz]=rotY(tx,tz,c3,s3);
+let py2=py*cr-pz*sr, pz2=py*sr+pz*cr; let ty2=ty*cr-tz*sr, tz2=ty*sr+tz*cr;
+set(i3, cx+px, cy+py2, pz2, tx, ty2, tz2);
+} else {
+const [bx,bz]=rotY(U[i3],U[i3+2],c,s), by=U[i3+1];
+set(i3, cx+bx*R, cy+by*R, bz*R, by*AZ-bz*AY, bz*AX-bx*AZ, bx*AY-by*AX);
+}
+}
+} else if(mode==="stream"){
+ks=9; damp=3.8; const H=this.hist;
+for(let i=0;i<n;i++){
+const i3=i*3, h=H[Math.floor(K[i]*(H.length-1))];
+const wave=Math.sin(PH[i]+t*3.2+K[i]*9)*(.03+.10*K[i]);
+const sp=Math.hypot(V[i3],V[i3+1],V[i3+2]);
+set(i3, h[0]+J[i3]*.05*(.3+K[i]), h[1]+wave+J[i3+1]*.03, J[i3+2]*.18,
+sp>.15?V[i3]:1, sp>.15?V[i3+1]:0, sp>.15?V[i3+2]:0);
+}
+} else if(mode==="heart"){
+ks=18; damp=6.5;
+const sc=.75*(1+.06*Math.sin(t*6))/17, ang=.45*Math.sin(t*.8), c=Math.cos(ang), s=Math.sin(ang);
+for(let i=0;i<n;i++){
+const i3=i*3, tt=PH[i], fill=.25+.75*Math.sqrt(K[i]);
+const hx=16*Math.pow(Math.sin(tt),3);
+const hy=13*Math.cos(tt)-5*Math.cos(2*tt)-2*Math.cos(3*tt)-Math.cos(4*tt)+2.5;
+const [px,pz]=rotY(hx*fill*sc, J[i3+2]*.10*fill, c, s), py=hy*fill*sc;
+set(i3, cx+px, cy+py, pz, px,py,pz);
+}
+} else if(mode==="cube"){
+ks=18; damp=6.5;
+const c1=Math.cos(t*.7), s1=Math.sin(t*.7), c2=Math.cos(t*.45), s2=Math.sin(t*.45);
+const rot=(x,y,z)=>{ let [a1,b1]=rotY(x,z,c1,s1); return [a1, y*c2-b1*s2, y*s2+b1*c2]; };
+for(let i=0;i<n;i++){
+const i3=i*3, p=rot(this.cube[i3]*.42,this.cube[i3+1]*.42,this.cube[i3+2]*.42), q=rot(this.cubeN[i3],this.cubeN[i3+1],this.cubeN[i3+2]);
+set(i3, cx+p[0], cy+p[1], p[2], q[0],q[1],q[2]);
+}
+} else if(mode==="text"||mode==="love"){
+ks=24; damp=7.5; const T=this.texts[mode];
+for(let i=0;i<n;i++){
+const i3=i*3, ang=.6+.3*Math.sin(PH[i]);
+set(i3, cx+T[i3], cy+T[i3+1], T[i3+2], Math.cos(ang), Math.sin(ang), 0);
+}
+} else { // rain
+const sc=this.by/1.5;
+for(let i=0;i<n;i++){
+const i3=i*3;
+V[i3]+=(0-V[i3])*Math.min(1,dt*4); V[i3+1]+=(this.speed[i]*1.15*sc-V[i3+1])*Math.min(1,dt*4); V[i3+2]+=(0-V[i3+2])*Math.min(1,dt*4);
+P[i3]+=V[i3]*dt; P[i3+1]+=V[i3+1]*dt; P[i3+2]+=V[i3+2]*dt;
+if(P[i3+1]>this.by){ P[i3+1]=-this.by; P[i3]=rand(-this.bx,this.bx); P[i3+2]=rand(-.7,.9); }
+D[i3]+=(0-D[i3])*dd; D[i3+1]+=(1-D[i3+1])*dd; D[i3+2]+=(0-D[i3+2])*dd;
+const m=Math.hypot(D[i3],D[i3+1],D[i3+2])+1e-9; D[i3]/=m; D[i3+1]/=m; D[i3+2]/=m;
+}
+}
+const goal={ring:.35,sphere:.7,stream:.4,rain:.55,heart:.6,cube:.6,text:.6,love:.6}[mode];
+this.glow+=(goal-this.glow)*Math.min(1,dt*4);
+for(let i=0;i<this.dm;i++){
+const i3=i*3; this.dust[i3]+=this.dvel[i3]*dt+Math.sin(this.dph[i]+t*.4)*.002; this.dust[i3+1]+=this.dvel[i3+1]*dt;
+if(this.dust[i3+1]>1.5*this.by/1.4) this.dust[i3+1]=-1.5*this.by/1.4;
+}
+}
+render(W,H,dpr,cursor){
+const t=this.t, mode=this.mode, n=this.n, P=this.pos, D=this.dir, pal=this.pal;
+const F=1.25*Math.min(H,W*.8), cam=3;
+const camx=.10*this.hx+.04*Math.sin(t*.3), camy=.05*this.hy;
+const fade={ring:.35,sphere:.25,stream:.55,rain:.30,heart:.30,cube:.30,text:.25,love:.25}[mode];
+ctx.globalCompositeOperation="destination-out";
+ctx.fillStyle=`rgba(0,0,0,${1-fade})`; ctx.fillRect(0,0,W,H);
+ctx.globalCompositeOperation="lighter";
+const isRain=mode==="rain";
+const L={ring:.085,sphere:.10,heart:.07,cube:.09,text:.05,love:.05}[mode]||.06, half=isRain?0:L/2;
+const gain=(mode==="heart"||mode==="cube"||mode==="text"||mode==="love")?2:1.2;
+const thick=(isRain?2:1)*dpr, hw=W/2, hh=H/2;
+const bucket=new Int8Array(n);
+for(let i=0;i<n;i++){
+const i3=i*3, x=P[i3], y=P[i3+1], z=P[i3+2], dx=D[i3], dy=D[i3+1], dz=D[i3+2];
+let hX,hY,hZ,tX,tY,tZ;
+if(isRain){ hX=x;hY=y;hZ=z; tX=x-dx*.14;tY=y-dy*.14;tZ=z-dz*.14; }
+else { hX=x+dx*half;hY=y+dy*half;hZ=z+dz*half; tX=x-dx*half;tY=y-dy*half;tZ=z-dz*half; }
+const d1=Math.max(cam+tZ,.3), d2=Math.max(cam+hZ,.3), d=Math.max(cam+z,.3);
+this.ax[i]=(tX-camx)/d1*F+hw; this.ay[i]=-(tY-camy)/d1*F+hh;
+this.ex[i]=(hX-camx)/d2*F+hw; this.ey[i]=-(hY-camy)/d2*F+hh;
+let lv=clamp(Math.floor((3.6-d)*gain),0,2);
+if(Math.sin(this.phase[i]*1.7+t*5+this.k[i]*20)>.95) lv=3;
+bucket[i]=(isRain&&this.k[i]>=.28)?-1:this.col[i]*4+lv;
+}
+ctx.lineCap="round";
+for(let b=0;b<12;b++){
+const ci=b>>2, li=b&3, c=pal[ci];
+let r,g,bl, lw=thick;
+if(li===3){ r=c[0]*.65+235*.35; g=c[1]*.65+245*.35; bl=c[2]*.65+255*.35; lw=thick+dpr; }
+else { const s=SHADES[li]; r=c[0]*s; g=c[1]*s; bl=c[2]*s; }
+ctx.strokeStyle=`rgb(${r|0},${g|0},${bl|0})`; ctx.lineWidth=lw; ctx.beginPath();
+for(let i=0;i<n;i++) if(bucket[i]===b){ ctx.moveTo(this.ax[i],this.ay[i]); ctx.lineTo(this.ex[i],this.ey[i]); }
+ctx.stroke();
+}
+if(isRain){ // حارس السيف
+ctx.lineWidth=2*dpr;
+for(let ci=0;ci<3;ci++){
+const c=pal[ci]; ctx.strokeStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`; ctx.beginPath();
+for(let i=0;i<n;i++){
+if(this.col[i]!==ci||this.k[i]>=.28) continue;
+const i3=i*3, gz=P[i3+2]-D[i3+2]*.03, dd=Math.max(cam+gz,.3), gx=P[i3]-D[i3]*.03, gy=P[i3+1]-D[i3+1]*.03;
+const sy=-(gy-camy)/dd*F+hh, s1=(gx-.035-camx)/dd*F+hw, s2=(gx+.035-camx)/dd*F+hw;
+ctx.moveTo(s1,sy); ctx.lineTo(s2,sy);
+}
+ctx.stroke();
+}
+}
+// غبار لامع
+const c1=pal[1];
+for(let i=0;i<this.dm;i++){
+const i3=i*3, dd=Math.max(cam+this.dust[i3+2],.3);
+const x=(this.dust[i3]-camx)/dd*F+hw, y=-(this.dust[i3+1]-camy)/dd*F+hh;
+const tw=.45+.55*Math.pow(Math.sin(this.dph[i]+t*2),2), s=(this.dust[i3+2]>.7?2.4:1.4)*dpr;
+ctx.fillStyle=`rgba(${(c1[0]*.55+70)|0},${(c1[1]*.55+70)|0},${(c1[2]*.55+70)|0},${tw})`;
+ctx.fillRect(x,y,s,s);
+}
+// موجات الصدمة
+this.waves=this.waves.filter(w=>t-w[0]<1.4);
+for(const w of this.waves){
+const age=t-w[0], k=Math.pow(Math.max(0,1-age/1.4),1.5), r=age*620*(H/720);
+const dd=3, sx=(w[1]-camx)/dd*F+hw, sy=-(w[2]-camy)/dd*F+hh;
+ctx.strokeStyle=`rgba(${(c1[0]*.9+25)|0},${(c1[1]*.9+25)|0},${(c1[2]*.9+25)|0},${k})`;
+ctx.lineWidth=2*dpr; ctx.beginPath(); ctx.arc(sx,sy,r,0,6.2832); ctx.stroke();
+ctx.lineWidth=dpr; ctx.globalAlpha=.45; ctx.beginPath(); ctx.arc(sx,sy,r*.82,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
+}
+// مؤشر اليد
+if(cursor){
+const dd=3, sx=(this.hx-camx)/dd*F+hw, sy=-(this.hy-camy)/dd*F+hh;
+ctx.strokeStyle=`rgba(${c1[0]|0},${c1[1]|0},${c1[2]|0},.5)`; ctx.lineWidth=dpr;
+ctx.beginPath(); ctx.arc(sx,sy,(15+3*Math.sin(t*4))*dpr,0,6.2832); ctx.stroke();
+ctx.fillStyle="rgba(200,225,245,.9)"; ctx.beginPath(); ctx.arc(sx,sy,2*dpr,0,6.2832); ctx.fill();
+}
+ctx.globalCompositeOperation="source-over";
+// التوهج
+gctx.clearRect(0,0,glow.width,glow.height);
+gctx.drawImage(main,0,0,glow.width,glow.height);
+glow.style.opacity=clamp(.40+.75*this.glow,0,1);
+}
+}
 /* ---------- الخلفية: سديم + نجوم ---------- */
 let NW=0, NH=0, n1, n2;
 function smoothNoise(w,h,cw,ch){
-  const g=[]; for(let j=0;j<=ch;j++){ g.push([]); for(let i=0;i<=cw;i++) g[j].push(Math.random()); }
-  const o=new Float32Array(w*h), sm=t=>t*t*(3-2*t);
-  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
-    const fx=x/w*cw, fy=y/h*ch, ix=fx|0, iy=fy|0, tx=sm(fx-ix), ty=sm(fy-iy);
-    const v=(g[iy][ix]*(1-tx)+g[iy][ix+1]*tx)*(1-ty)+(g[iy+1][ix]*(1-tx)+g[iy+1][ix+1]*tx)*ty;
-    o[y*w+x]=Math.pow(v,2.2);
-  }
-  return o;
+const g=[]; for(let j=0;j<=ch;j++){ g.push([]); for(let i=0;i<=cw;i++) g[j].push(Math.random()); }
+const o=new Float32Array(w*h), sm=t=>t*t*(3-2*t);
+for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+const fx=x/w*cw, fy=y/h*ch, ix=fx|0, iy=fy|0, tx=sm(fx-ix), ty=sm(fy-iy);
+const v=(g[iy][ix]*(1-tx)+g[iy][ix+1]*tx)*(1-ty)+(g[iy+1][ix]*(1-tx)+g[iy+1][ix+1]*tx)*ty;
+o[y*w+x]=Math.pow(v,2.2);
+}
+return o;
 }
 function drawStars(){
-  const w=starsC.width, h=starsC.height, x=starsC.getContext("2d");
-  x.clearRect(0,0,w,h);
-  const cnt=Math.floor(w*h/(3500*(devicePixelRatio>1?2:1)));
-  for(let i=0;i<cnt;i++){
-    const b=rand(.25,.9), big=Math.random()<.06;
-    x.fillStyle=`rgba(${(255*b)|0},${(240*b)|0},${(215*b)|0},${b})`;
-    const s=(big?2:1)*(devicePixelRatio>1?1.5:1); x.fillRect(Math.random()*w,Math.random()*h,s,s);
-  }
+const w=starsC.width, h=starsC.height, x=starsC.getContext("2d");
+x.clearRect(0,0,w,h);
+const cnt=Math.floor(w*h/(3500*(devicePixelRatio>1?2:1)));
+for(let i=0;i<cnt;i++){
+const b=rand(.25,.9), big=Math.random()<.06;
+x.fillStyle=`rgba(${(255*b)|0},${(240*b)|0},${(215*b)|0},${b})`;
+const s=(big?2:1)*(devicePixelRatio>1?1.5:1); x.fillRect(Math.random()*w,Math.random()*h,s,s);
+}
 }
 let nebFrame=0, bgFrame=0;
 function drawNebula(sw){
-  if((nebFrame++)%2) return;
-  const img=nctx.createImageData(NW,NH), d=img.data, t=sw.t;
-  const a=.5+.5*Math.sin(t*.23), b=.5+.5*Math.cos(t*.19);
-  for(let y=0;y<NH;y++){
-    const gy=Math.pow(y/(NH-1),1.5);
-    for(let x=0;x<NW;x++){
-      const i=y*NW+x, n=n1[i]*a+n2[i]*b, o=i*4;
-      for(let c=0;c<3;c++) d[o+c]=clamp(sw.top[c]+(sw.bot[c]-sw.top[c])*gy+n*sw.neb[c]*.55,0,255);
-      d[o+3]=255;
-    }
-  }
-  nctx.putImageData(img,0,0);
+if((nebFrame++)%2) return;
+const img=nctx.createImageData(NW,NH), d=img.data, t=sw.t;
+const a=.5+.5*Math.sin(t*.23), b=.5+.5*Math.cos(t*.19);
+for(let y=0;y<NH;y++){
+const gy=Math.pow(y/(NH-1),1.5);
+for(let x=0;x<NW;x++){
+const i=y*NW+x, n=n1[i]*a+n2[i]*b, o=i*4;
+for(let c=0;c<3;c++) d[o+c]=clamp(sw.top[c]+(sw.bot[c]-sw.top[c])*gy+n*sw.neb[c]*.55,0,255);
+d[o+3]=255;
 }
-
+}
+nctx.putImageData(img,0,0);
+}
 /* ---------- حجم الشاشة ---------- */
 let W=0,H=0,dpr=1, swarm;
 function resize(){
-  dpr=Math.min(window.devicePixelRatio||1, isMobile?1.5:2);
-  W=Math.floor(innerWidth*dpr); H=Math.floor(innerHeight*dpr);
-  main.width=W; main.height=H; glow.width=Math.ceil(W/4); glow.height=Math.ceil(H/4);
-  starsC.width=W; starsC.height=H; drawStars();
-  NW=Math.max(24,Math.round(innerWidth/14)); NH=Math.max(24,Math.round(innerHeight/14));
-  nebC.width=NW; nebC.height=NH; const cw=Math.max(3,Math.round(innerWidth/230)), ch=Math.max(3,Math.round(innerHeight/230));
-  n1=smoothNoise(NW,NH,cw,ch); n2=smoothNoise(NW,NH,cw+1,ch+1);
-  if(swarm){
-    const F=1.25*Math.min(H,W*.8), u=F/3;
-    swarm.halfW=(W/2)/u; swarm.halfH=(H/2)/u; swarm.bx=swarm.halfW+.3; swarm.by=swarm.halfH+.3;
-  }
+dpr=Math.min(window.devicePixelRatio||1, isMobile?1.5:2);
+W=Math.floor(innerWidth*dpr); H=Math.floor(innerHeight*dpr);
+main.width=W; main.height=H; glow.width=Math.ceil(W/4); glow.height=Math.ceil(H/4);
+starsC.width=W; starsC.height=H; drawStars();
+NW=Math.max(24,Math.round(innerWidth/14)); NH=Math.max(24,Math.round(innerHeight/14));
+nebC.width=NW; nebC.height=NH; const cw=Math.max(3,Math.round(innerWidth/230)), ch=Math.max(3,Math.round(innerHeight/230));
+n1=smoothNoise(NW,NH,cw,ch); n2=smoothNoise(NW,NH,cw+1,ch+1);
+if(swarm){
+const F=1.25*Math.min(H,W*.8), u=F/3;
+swarm.halfW=(W/2)/u; swarm.halfH=(H/2)/u; swarm.bx=swarm.halfW+.3; swarm.by=swarm.halfH+.3;
+}
 }
 swarm=new Swarm(N);
 resize(); addEventListener("resize",resize);
-
 /* ---------- الإيماءات ---------- */
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function classify(lm){
-  const w=lm[0], ext=(tip,pip)=>dist(lm[tip],w)>dist(lm[pip],w)*1.12;
-  const idx=ext(8,6), mid=ext(12,10), rng=ext(16,14), pnk=ext(20,18), count=idx+mid+rng+pnk;
-  const palm=dist(lm[0],lm[9])+1e-6, spread=dist(lm[8],lm[20])/palm;
-  const openness=clamp((spread-.5)/1.1,0,1);
-  let g="stream";
-  if(idx&&pnk&&!mid&&!rng) g="rain";
-  else if(count===0) g="sphere";
-  else if(count>=4) g="ring";
-  else if(idx&&!mid&&!rng&&!pnk) g="text";
-  else if(idx&&mid&&!rng&&!pnk) g="heart";
-  else if(idx&&mid&&rng&&!pnk) g="cube";
-  return [g,openness];
+const w=lm[0], ext=(tip,pip)=>dist(lm[tip],w)>dist(lm[pip],w)*1.12;
+const idx=ext(8,6), mid=ext(12,10), rng=ext(16,14), pnk=ext(20,18), count=idx+mid+rng+pnk;
+const palm=dist(lm[0],lm[9])+1e-6, spread=dist(lm[8],lm[20])/palm;
+const openness=clamp((spread-.5)/1.1,0,1);
+let g="stream";
+if(idx&&pnk&&!mid&&!rng) g="rain";
+else if(count===0) g="sphere";
+else if(count>=4) g="ring";
+else if(idx&&!mid&&!rng&&!pnk) g="text";
+else if(idx&&mid&&!rng&&!pnk) g="heart";
+else if(idx&&mid&&rng&&!pnk) g="cube";
+return [g,openness];
 }
 function twoHandHeart(a,b){
-  const s=(dist(a[0],a[9])+dist(b[0],b[9]))/2+1e-6;
-  return dist(a[4],b[4])/s<.75 && dist(a[8],b[8])/s<.75;
+const s=(dist(a[0],a[9])+dist(b[0],b[9]))/2+1e-6;
+return dist(a[4],b[4])/s<.75 && dist(a[8],b[8])/s<.75;
 }
-
 /* ---------- الحالة ---------- */
 const S={ mode:"ring", forced:-1, pending:"ring", pendingN:0, haveHand:false, openness:.5, hx:0, hy:0,
-          facing:"user", camOK:false, tracker:null, pointer:{x:.5,y:.5,down:false,active:false} };
+facing:"user", camOK:false, tracker:null, pointer:{x:.5,y:.5,down:false,active:false} };
 function toWorld(nx,ny){ // nx,ny: 0..1 بعد الانعكاس
-  const hw=swarm.halfW||2, hh=swarm.halfH||1.2;
-  return [(nx-.5)*2*hw*.7, (.5-ny)*2*hh*.7];
+const hw=swarm.halfW||2, hh=swarm.halfH||1.2;
+return [(nx-.5)*2*hw*.7, (.5-ny)*2*hh*.7];
 }
-
 /* ---------- الكاميرا والتتبع ---------- */
 const video=$("cam"), statusEl=$("status");
 async function startCamera(){
-  if(video.srcObject) video.srcObject.getTracks().forEach(t=>t.stop());
-  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:640},height:{ideal:480}},audio:false});
-  video.srcObject=stream; await video.play();
-  video.style.transform=S.facing==="user"?"scaleX(-1)":"none";
-  S.camOK=true;
+if(video.srcObject) video.srcObject.getTracks().forEach(t=>t.stop());
+const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:640},height:{ideal:480}},audio:false});
+video.srcObject=stream; await video.play();
+video.style.transform=S.facing==="user"?"scaleX(-1)":"none";
+S.camOK=true;
 }
 async function initTracker(){
-  let mod=null, lastErr;
-  for(const u of MP_URLS){ try{ mod=await import(u); if(mod&&mod.HandLandmarker) break; }catch(e){ lastErr=e; } }
-  if(!mod||!mod.HandLandmarker) throw lastErr||new Error("mediapipe load failed");
-  const fs=await mod.FilesetResolver.forVisionTasks(MP_WASM);
-  const make=delegate=>mod.HandLandmarker.createFromOptions(fs,{
-    baseOptions:{modelAssetPath:MP_MODEL,delegate}, runningMode:"VIDEO", numHands:2,
-    minHandDetectionConfidence:.6, minHandPresenceConfidence:.5, minTrackingConfidence:.5});
-  try{ S.tracker=await make("GPU"); }catch(e){ S.tracker=await make("CPU"); }
+let mod=null, lastErr;
+for(const u of MP_URLS){ try{ mod=await import(u); if(mod&&mod.HandLandmarker) break; }catch(e){ lastErr=e; } }
+if(!mod||!mod.HandLandmarker) throw lastErr||new Error("mediapipe load failed");
+const fs=await mod.FilesetResolver.forVisionTasks(MP_WASM);
+const make=delegate=>mod.HandLandmarker.createFromOptions(fs,{
+baseOptions:{modelAssetPath:MP_MODEL,delegate}, runningMode:"VIDEO", numHands:2,
+minHandDetectionConfidence:.6, minHandPresenceConfidence:.5, minTrackingConfidence:.5});
+try{ S.tracker=await make("GPU"); }catch(e){ S.tracker=await make("CPU"); }
 }
 let lastVT=-1;
 function detect(now){
-  if(!S.tracker||!S.camOK||video.readyState<2||video.currentTime===lastVT) return;
-  lastVT=video.currentTime;
-  let res; try{ res=S.tracker.detectForVideo(video,now); }catch(e){ return; }
-  const lms=(res&&res.landmarks)||[];
-  S.haveHand=lms.length>0;
-  if(!S.haveHand) return;
-  const mir=S.facing==="user";
-  let g, op, px, py;
-  if(lms.length===2&&twoHandHeart(lms[0],lms[1])){
-    g="love"; op=.5; px=(lms[0][4].x+lms[1][4].x)/2; py=(lms[0][4].y+lms[1][4].y)/2;
-  } else { [g,op]=classify(lms[0]); px=lms[0][9].x; py=lms[0][9].y; }
-  if(g===S.pending) S.pendingN++; else { S.pending=g; S.pendingN=1; }
-  if(S.pendingN>=5) S.mode=S.pending;
-  S.openness=op;
-  [S.hx,S.hy]=toWorld(mir?1-px:px, py);
+if(!S.tracker||!S.camOK||video.readyState<2||video.currentTime===lastVT) return;
+lastVT=video.currentTime;
+let res; try{ res=S.tracker.detectForVideo(video,now); }catch(e){ return; }
+const lms=(res&&res.landmarks)||[];
+S.haveHand=lms.length>0;
+if(!S.haveHand) return;
+const mir=S.facing==="user";
+let g, op, px, py;
+if(lms.length===2&&twoHandHeart(lms[0],lms[1])){
+g="love"; op=.5; px=(lms[0][4].x+lms[1][4].x)/2; py=(lms[0][4].y+lms[1][4].y)/2;
+} else { [g,op]=classify(lms[0]); px=lms[0][9].x; py=lms[0][9].y; }
+if(g===S.pending) S.pendingN++; else { S.pending=g; S.pendingN=1; }
+if(S.pendingN>=5) S.mode=S.pending;
+S.openness=op;
+[S.hx,S.hy]=toWorld(mir?1-px:px, py);
 }
-
 /* ---------- لمس/ماوس (بديل الكاميرا) ---------- */
 addEventListener("pointermove",e=>{ S.pointer.x=e.clientX/innerWidth; S.pointer.y=e.clientY/innerHeight; S.pointer.active=true; });
 addEventListener("pointerdown",e=>{ if(e.target.closest("#ui,#intro")) return; S.pointer.down=true; S.pointer.x=e.clientX/innerWidth; S.pointer.y=e.clientY/innerHeight; S.pointer.active=true; });
 addEventListener("pointerup",()=>{ S.pointer.down=false; });
 addEventListener("wheel",e=>{ S.openness=clamp(S.openness+(e.deltaY<0?.08:-.08),0,1); });
-
 /* ---------- واجهة ---------- */
 let toastT; function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
 function setModeBtn(){ $("bMode").textContent=S.forced<0?"A":String(S.forced+1); }
@@ -522,78 +516,76 @@ $("bFlip").onclick=async()=>{ S.facing=S.facing==="user"?"environment":"user"; t
 $("bFull").onclick=()=>{ const el=document.documentElement; if(document.fullscreenElement) document.exitFullscreen(); else (el.requestFullscreen||el.webkitRequestFullscreen||(()=>toast("ملء الشاشة غير مدعوم هنا"))).call(el); };
 if(!document.fullscreenEnabled&&!document.documentElement.webkitRequestFullscreen) $("bFull").style.display="none";
 $("bShot").onclick=()=>{
-  const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,`rgb(${swarm.top.map(v=>v|0)})`); g.addColorStop(1,`rgb(${swarm.bot.map(v=>v|0)})`);
-  x.fillStyle=g; x.fillRect(0,0,W,H); x.drawImage(nebC,0,0,W,H); x.drawImage(starsC,0,0);
-  x.globalCompositeOperation="screen"; x.filter="blur(14px)"; x.globalAlpha=.7; x.drawImage(glow,0,0,W,H);
-  x.filter="none"; x.globalAlpha=1; x.globalCompositeOperation="source-over"; x.drawImage(main,0,0);
-  c.toBlob(b=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="sword_cloud_"+Date.now()+".png"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
+const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,`rgb(${swarm.top.map(v=>v|0)})`); g.addColorStop(1,`rgb(${swarm.bot.map(v=>v|0)})`);
+x.fillStyle=g; x.fillRect(0,0,W,H); x.drawImage(nebC,0,0,W,H); x.drawImage(starsC,0,0);
+x.globalCompositeOperation="screen"; x.filter="blur(14px)"; x.globalAlpha=.7; x.drawImage(glow,0,0,W,H);
+x.filter="none"; x.globalAlpha=1; x.globalCompositeOperation="source-over"; x.drawImage(main,0,0);
+c.toBlob(b=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="sword_cloud_"+Date.now()+".png"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
 };
 addEventListener("keydown",e=>{
-  if(e.key>="1"&&e.key<="8"){ S.forced=+e.key-1; setModeBtn(); }
-  else if(e.key==="0"){ S.forced=-1; setModeBtn(); }
-  else if(e.key==="t"||e.key==="T") toast("Theme: "+swarm.cycleTheme());
-  else if(e.key==="f"||e.key==="F") $("bFull").click();
-  else if(e.key==="s"||e.key==="S") $("bShot").click();
+if(e.key>="1"&&e.key<="8"){ S.forced=+e.key-1; setModeBtn(); }
+else if(e.key==="0"){ S.forced=-1; setModeBtn(); }
+else if(e.key==="t"||e.key==="T") toast("Theme: "+swarm.cycleTheme());
+else if(e.key==="f"||e.key==="F") $("bFull").click();
+else if(e.key==="s"||e.key==="S") $("bShot").click();
 });
-
 function enter(){
-  $("intro").classList.add("hide"); $("ui").classList.add("on"); main.classList.add("on");
-  try{ navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{}); }catch(e){}
+$("intro").classList.add("hide"); $("ui").classList.add("on"); main.classList.add("on");
+try{ navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{}); }catch(e){}
 }
 function fail(msg){
-  statusEl.className="err"; statusEl.textContent=msg;
-  $("start").disabled=false; $("start").textContent="حاول مرة أخرى"; $("skip").style.display="block";
+statusEl.className="err"; statusEl.textContent=msg;
+$("start").disabled=false; $("start").textContent="حاول مرة أخرى"; $("skip").style.display="block";
 }
 $("skip").onclick=()=>{ toast("وضع اللمس: اسحب لتحريك السرب، واضغط مطولاً للقبضة"); enter(); };
 $("start").onclick=async()=>{
-  $("start").disabled=true; statusEl.className=""; statusEl.textContent="جارٍ تشغيل الكاميرا…";
-  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    return fail("المتصفح يمنع الكاميرا في هذه الصفحة. افتحها من رابط يبدأ بـ https:// (مثل GitHub Pages) وليس من ملف محفوظ أو رابط http.");
-  }
-  try{ await startCamera(); }
-  catch(e){
-    console.warn(e); S.camOK=false;
-    const m={NotAllowedError:"تم رفض إذن الكاميرا. اسمح بها من إعدادات المتصفح للموقع (أيقونة القفل بجانب الرابط) ثم اضغط «حاول مرة أخرى».",
-             NotFoundError:"لم يتم العثور على كاميرا في هذا الجهاز.",
-             NotReadableError:"الكاميرا مستخدمة في تطبيق آخر. أغلقه ثم حاول مرة أخرى.",
-             OverconstrainedError:"الكاميرا المطلوبة غير متوفرة."}[e&&e.name];
-    return fail(m||("تعذّر تشغيل الكاميرا: "+(e&&e.message||e)));
-  }
-  statusEl.textContent="جارٍ تحميل نموذج تتبع اليد (يحتاج إنترنت، قد يستغرق ثوانٍ)…";
-  try{ await initTracker(); }
-  catch(e){
-    console.warn(e);
-    return fail("تعذّر تحميل نموذج تتبع اليد. تأكد من اتصال الإنترنت (يُحمَّل من jsDelivr وGoogle) ثم حاول مرة أخرى.");
-  }
-  video.classList.add("show");
-  enter();
+$("start").disabled=true; statusEl.className=""; statusEl.textContent="جارٍ تشغيل الكاميرا…";
+if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+return fail("المتصفح يمنع الكاميرا في هذه الصفحة. افتحها من رابط يبدأ بـ https:// (مثل GitHub Pages) وليس من ملف محفوظ أو رابط http.");
+}
+try{ await startCamera(); }
+catch(e){
+console.warn(e); S.camOK=false;
+const m={NotAllowedError:"تم رفض إذن الكاميرا. اسمح بها من إعدادات المتصفح للموقع (أيقونة القفل بجانب الرابط) ثم اضغط «حاول مرة أخرى».",
+NotFoundError:"لم يتم العثور على كاميرا في هذا الجهاز.",
+NotReadableError:"الكاميرا مستخدمة في تطبيق آخر. أغلقه ثم حاول مرة أخرى.",
+OverconstrainedError:"الكاميرا المطلوبة غير متوفرة."}[e&&e.name];
+return fail(m||("تعذّر تشغيل الكاميرا: "+(e&&e.message||e)));
+}
+statusEl.textContent="جارٍ تحميل نموذج تتبع اليد (يحتاج إنترنت، قد يستغرق ثوانٍ)…";
+try{ await initTracker(); }
+catch(e){
+console.warn(e);
+return fail("تعذّر تحميل نموذج تتبع اليد. تأكد من اتصال الإنترنت (يُحمَّل من jsDelivr وGoogle) ثم حاول مرة أخرى.");
+}
+video.classList.add("show");
+enter();
 };
-
 /* ---------- الحلقة الرئيسية ---------- */
 let last=performance.now(), demoT=0;
 const demo=params.has("demo");
 if(demo){ $("intro").classList.add("hide"); $("ui").classList.add("on"); main.classList.add("on"); }
 function frame(now){
-  const dt=Math.min((now-last)/1000,1/20); last=now;
-  let mode=S.mode, hx=S.hx, hy=S.hy, op=S.openness, cursor=true;
-  const tracking=S.camOK&&S.tracker;
-  if(demo){
-    demoT+=dt; const seq=["ring","sphere","stream","rain","heart","cube","text","love"], i=Math.floor(demoT/4)%8;
-    mode=seq[i]; op=.55; hx=mode==="stream"?Math.sin(demoT*1.3)*1.0:0; hy=mode==="stream"?Math.sin(demoT*2.1)*.35:0;
-    if(params.has("mode")) mode=params.get("mode");
-  } else if(tracking){
-    detect(now);
-    if(!S.haveHand){ mode="ring"; hx=0; hy=0; op=.35; cursor=false; }
-  } else {
-    const p=S.pointer; [hx,hy]=toWorld(1-p.x,p.y); mode=p.down?"sphere":"ring"; cursor=p.active;
-  }
-  if(S.forced>=0) mode=MODES[S.forced];
-  swarm.update(mode,hx,hy,op,dt);
-  swarm.render(W,H,dpr,cursor);
-  drawNebula(swarm);
-  if((bgFrame++)%6===0) bgEl.style.background=`linear-gradient(rgb(${swarm.top.map(v=>v|0)}),rgb(${swarm.bot.map(v=>v|0)}))`;
-  requestAnimationFrame(frame);
+const dt=Math.min((now-last)/1000,1/20); last=now;
+let mode=S.mode, hx=S.hx, hy=S.hy, op=S.openness, cursor=true;
+const tracking=S.camOK&&S.tracker;
+if(demo){
+demoT+=dt; const seq=["ring","sphere","stream","rain","heart","cube","text","love"], i=Math.floor(demoT/4)%8;
+mode=seq[i]; op=.55; hx=mode==="stream"?Math.sin(demoT*1.3)*1.0:0; hy=mode==="stream"?Math.sin(demoT*2.1)*.35:0;
+if(params.has("mode")) mode=params.get("mode");
+} else if(tracking){
+detect(now);
+if(!S.haveHand){ mode="ring"; hx=0; hy=0; op=.35; cursor=false; }
+} else {
+const p=S.pointer; [hx,hy]=toWorld(1-p.x,p.y); mode=p.down?"sphere":"ring"; cursor=p.active;
+}
+if(S.forced>=0) mode=MODES[S.forced];
+swarm.update(mode,hx,hy,op,dt);
+swarm.render(W,H,dpr,cursor);
+drawNebula(swarm);
+if((bgFrame++)%6===0) bgEl.style.background=`linear-gradient(rgb(${swarm.top.map(v=>v|0)}),rgb(${swarm.bot.map(v=>v|0)}))`;
+requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 window.__swarm=swarm; window.__S=S;
