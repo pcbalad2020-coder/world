@@ -15,7 +15,7 @@ Sword Cloud  -  Luxe Edition
 
 لوحة المفاتيح:
   1-8 تثبيت وضع | 0 تلقائي | T تبديل السمة | F ملء الشاشة | S لقطة شاشة
-  R تسجيل فيديو | H مساعدة | M ماوس/كاميرا | C معاينة الكاميرا | Q خروج
+  E اكتب نصك بنفسك (إنجليزي، Enter للتثبيت) | R تسجيل فيديو | H مساعدة | M ماوس/كاميرا | C معاينة الكاميرا | Q خروج
 """
 import argparse
 import math
@@ -30,6 +30,17 @@ try:
     import mediapipe as mp
 except Exception:
     mp = None
+
+try:  # لرسم النص بخط ناعم ودعم العربية
+    from PIL import Image, ImageDraw, ImageFont, features
+    RAQM = features.check("raqm")  # إن كان متاحاً فهو يشكّل العربية ويرتّبها بنفسه
+except Exception:
+    Image, RAQM = None, False
+try:
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+except Exception:
+    arabic_reshaper = None
 
 MODES = ["ring", "sphere", "stream", "rain", "heart", "cube", "text", "love"]
 TEXT = "KASEM"
@@ -54,6 +65,83 @@ def _tarr(theme):
     t = THEMES[theme]
     return (np.array(t["pal"], float), np.array(t["top"], float),
             np.array(t["bot"], float), np.array(t["neb"], float))
+
+
+# --------------------------------------------------------------------------
+# تحويل النص إلى نقاط (واضحة ومقروءة، تدعم العربية)
+# --------------------------------------------------------------------------
+_FONTS = [
+    "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/tahomabd.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/Library/Fonts/Arial Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+]
+
+
+def _load_font(size):
+    if Image is None:
+        return None
+    for path in _FONTS:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return None
+
+
+def text_mask(text, W=1100, H=300):
+    """يرسم النص بخط عريض في منتصف قناع أبيض/أسود."""
+    if any("\u0600" <= ch <= "\u06ff" for ch in text):
+        if RAQM:
+            pass
+        elif arabic_reshaper is not None:
+            text = get_display(arabic_reshaper.reshape(text))
+        else:
+            print("[!] لعرض العربية ثبّت: pip install arabic-reshaper python-bidi")
+    font = _load_font(100)
+    if font is not None:
+        probe = ImageDraw.Draw(Image.new("L", (10, 10)))
+        l, t, r, b = probe.textbbox((0, 0), text, font=font, stroke_width=3)
+        scale = min(W * 0.88 / max(r - l, 1), H * 0.80 / max(b - t, 1))
+        size = max(12, int(100 * scale))
+        font = _load_font(size)
+        sw = max(2, size // 26)
+        img = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(img)
+        l, t, r, b = d.textbbox((0, 0), text, font=font, stroke_width=sw)
+        d.text(((W - (r - l)) // 2 - l, (H - (b - t)) // 2 - t), text, font=font,
+               fill=255, stroke_width=sw, stroke_fill=255)
+        return np.array(img)
+    img = np.zeros((H, W), np.uint8)  # بديل OpenCV (لاتيني فقط)
+    f, th = cv2.FONT_HERSHEY_DUPLEX, 12
+    (tw, thh), _ = cv2.getTextSize(text, f, 1.0, th)
+    sc = min(W * 0.88 / tw, H * 0.75 / thh)
+    (tw, thh), _ = cv2.getTextSize(text, f, sc, th)
+    cv2.putText(img, text, ((W - tw) // 2, (H + thh) // 2), f, sc, 255, th, cv2.LINE_AA)
+    return img
+
+
+def sample_text(mask, n, rng, span=3.2):
+    """يأخذ n نقطة من القناع: 40% على حواف الحروف (لحدّة القراءة) والباقي في الداخل."""
+    H, W = mask.shape
+    fg = mask > 128
+    edge = fg & (cv2.erode(mask, np.ones((5, 5), np.uint8)) < 128)
+    inner = fg & ~edge
+    pts = []
+    for region, cnt in ((edge, int(n * 0.40)), (inner, n - int(n * 0.40))):
+        ys, xs = np.nonzero(region)
+        if len(xs) == 0:
+            ys, xs = np.nonzero(fg)
+        sel = rng.choice(len(xs), cnt, replace=len(xs) < cnt)
+        pts.append((xs[sel], ys[sel]))
+    xs = np.concatenate([p[0] for p in pts])
+    ys = np.concatenate([p[1] for p in pts])
+    order = rng.permutation(n)
+    xs, ys = xs[order], ys[order]
+    x = (xs - W / 2) / W * span + rng.normal(size=n) * 0.002
+    y = -(ys - H / 2) / W * span + rng.normal(size=n) * 0.002
+    z = rng.normal(size=n) * 0.006
+    return np.stack([x, y, z], 1)
 
 
 # --------------------------------------------------------------------------
@@ -96,8 +184,9 @@ class Swarm:
         self.cube = np.where(edge[:, None], ecube, cube)
         self.cube_n = np.where(edge[:, None], etang, tang)
 
-        self.texts = {"text": self._build_text(TEXT, 5.0, 14),
-                      "love": self._build_text(LOVE, 3.4, 10)}
+        self.texts, self.text_str = {}, {}
+        self.set_text("text", TEXT)
+        self.set_text("love", LOVE)
 
         # غبار لامع عائم
         m = 260
@@ -140,18 +229,10 @@ class Swarm:
     def _norm(v):
         return v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
 
-    def _build_text(self, text, scale, th):
-        W, H = 900, 260
-        img = np.zeros((H, W), np.uint8)
-        font = cv2.FONT_HERSHEY_DUPLEX
-        (tw, thh), _ = cv2.getTextSize(text, font, scale, th)
-        cv2.putText(img, text, ((W - tw) // 2, (H + thh) // 2), font, scale, 255, th, cv2.LINE_AA)
-        ys, xs = np.nonzero(img > 128)
-        sel = self.rng.integers(0, len(xs), self.n)
-        x = (xs[sel] - W / 2) / W * 2.8
-        y = -(ys[sel] - H / 2) / W * 2.8
-        z = self.rng.normal(size=self.n) * 0.015
-        return np.stack([x, y, z], 1)
+    def set_text(self, kind, text):
+        text = text if text.strip() else "_"
+        self.text_str[kind] = text
+        self.texts[kind] = sample_text(text_mask(text), self.n, self.rng)
 
     def cycle_theme(self):
         self.theme = THEME_ORDER[(THEME_ORDER.index(self.theme) + 1) % len(THEME_ORDER)]
@@ -166,6 +247,7 @@ class Swarm:
         c = np.array([self.hand[0], self.hand[1], 0.0])
         n = self.n
 
+        # عند تبديل الشكل: انفجار صغير + موجة صدمة
         if mode != self.mode:
             r = self._norm(self.pos - c)
             self.vel += r * (0.6 + 0.9 * self.k[:, None]) + self.jit * 0.25
@@ -176,6 +258,7 @@ class Swarm:
                 self.pos[:, 2] = self.rng.uniform(-0.7, 0.9, n)
         self.mode = mode
 
+        # مزج الألوان نحو السمة الحالية (القلب دائماً بدرجات الورد)
         tp = _tarr("crimson" if mode in ("heart", "love") else self.theme)
         a = min(1.0, dt * 2.5)
         self.cur_pal += (tp[0] - self.cur_pal) * a
@@ -241,10 +324,10 @@ class Swarm:
             ks, damp = 18.0, 6.5
 
         elif mode in ("text", "love"):
-            target = c + self.texts[mode]
-            ang = 0.6 + 0.3 * np.sin(self.phase)
-            desired = np.stack([np.cos(ang), np.sin(ang), np.zeros(n)], 1)
-            ks, damp = 24.0, 7.5
+            shimmer = np.sin(self.phase * 3 + t * 5.0)[:, None] * 0.003
+            target = c + self.texts[mode] + self.jit * shimmer
+            desired = np.tile([0.7071, 0.7071, 0.0], (n, 1))
+            ks, damp = 32.0, 9.5
 
         else:  # rain
             target, ks, damp = self.pos, 0.0, 0.0
@@ -268,7 +351,7 @@ class Swarm:
         self.dir = self._norm(self.dir + (desired - self.dir) * min(1.0, dt * 9))
 
         goal = {"ring": 0.35, "sphere": 0.7, "stream": 0.4, "rain": 0.55,
-                "heart": 0.6, "cube": 0.6, "text": 0.6, "love": 0.6}[mode]
+                "heart": 0.6, "cube": 0.6, "text": 0.28, "love": 0.28}[mode]
         self.glow += (goal - self.glow) * min(1.0, dt * 4)
 
         # غبار
@@ -325,8 +408,9 @@ class Swarm:
         mode, t = self.mode, self.t
         pal = self.cur_pal
         F, cam = 1.25 * h, 3.0
-        camx = 0.10 * self.hand[0] + 0.04 * math.sin(t * 0.3)
-        camy = 0.05 * self.hand[1]
+        txt = mode in ("text", "love")
+        camx = 0.0 if txt else 0.10 * self.hand[0] + 0.04 * math.sin(t * 0.3)
+        camy = 0.0 if txt else 0.05 * self.hand[1]
 
         def proj(p):
             dd = np.maximum(cam + p[:, 2], 0.3)
@@ -338,21 +422,23 @@ class Swarm:
             head, tail, thick = self.pos, self.pos - self.dir * 0.14, 2
         else:
             L = {"ring": 0.085, "sphere": 0.10, "heart": 0.07, "cube": 0.09,
-                 "text": 0.05, "love": 0.05}.get(mode, 0.06)
+                 "text": 0.026, "love": 0.026}.get(mode, 0.06)
             head = self.pos + self.dir * (L / 2)
             tail = self.pos - self.dir * (L / 2)
-            thick = 1
+            thick = 2 if txt else 1
         a, b = proj(tail), proj(head)
 
         gain = 2.0 if mode in ("heart", "cube", "text", "love") else 1.2
         lvl = np.clip(((3.6 - d) * gain).astype(int), 0, 2)
         spark = np.sin(self.phase * 1.7 + t * 5.0 + self.k * 20.0) > 0.95
         lvl[spark] = 3
+        if txt:
+            lvl[:] = 2  # سطوع كامل ثابت لسهولة القراءة
 
         if self.acc is None or self.acc.shape[:2] != (h, w):
             self.acc = np.zeros((h, w, 3), np.uint8)
         fade = {"ring": 0.35, "sphere": 0.25, "stream": 0.55, "rain": 0.30,
-                "heart": 0.30, "cube": 0.30, "text": 0.25, "love": 0.25}[mode]
+                "heart": 0.30, "cube": 0.30, "text": 0.18, "love": 0.18}[mode]
         self.acc = cv2.convertScaleAbs(self.acc, alpha=fade)
         canvas = np.zeros((h, w, 3), np.uint8)
 
@@ -449,7 +535,7 @@ class Swarm:
         out = cv2.add(self._background(w, h), src)
         out = cv2.add(out, bl)
 
-        if self.chroma:  # انحراف لوني خفيف
+        if self.chroma and not txt:  # انحراف لوني خفيف
             r = out[:, :, 2].copy()
             out[:, 1:, 2] = r[:, :-1]
             bb = out[:, :, 0].copy()
@@ -512,7 +598,7 @@ def hand_to_world(x, y):
 # --------------------------------------------------------------------------
 # الواجهة
 # --------------------------------------------------------------------------
-HELP = ["1-8 modes   0 auto   T theme   F fullscreen",
+HELP = ["1-8 modes   0 auto   T theme   F fullscreen   E type text",
         "S screenshot   R record   M mouse/cam   C preview   Q quit"]
 
 
@@ -546,7 +632,7 @@ def run_live(args):
             drawing = mp.solutions.drawing_utils
 
     print("Keys: 1 ring | 2 sphere | 3 stream | 4 rain | 5 heart | 6 cube | 7 KASEM | "
-          "8 I LOVE YOU | 0 auto | T theme | F fullscreen | S screenshot | R record | "
+          "8 I LOVE YOU | 0 auto | T theme | F fullscreen | E type text | S screenshot | R record | "
           "H help | M mouse/cam | C preview | Q quit")
     win = "Sword Cloud"
     cv2.namedWindow(win, cv2.WINDOW_NORMAL)
@@ -569,6 +655,7 @@ def run_live(args):
     cv2.setMouseCallback(win, on_mouse)
 
     forced, mode = None, "ring"
+    editing, buf = False, ""
     pending, pending_n = mode, 0
     show_cam, show_help = True, False
     hand_pos, openness, have_hand, preview = np.zeros(2), 0.5, False, None
@@ -613,6 +700,8 @@ def run_live(args):
 
         if forced:
             mode = forced
+        if editing:
+            mode = "text"
         if use_cam and not have_hand and forced is None:
             hand_pos, mode, openness = np.array([0.0, 0.0]), "ring", 0.35
 
@@ -634,8 +723,22 @@ def run_live(args):
 
         cv2.imshow(win, img)
         key = cv2.waitKey(1) & 0xFF
+        if editing:  # وضع كتابة النص
+            if key in (13, 10, 27):
+                editing = False
+            elif key == 8:
+                buf = buf[:-1]
+                swarm.set_text("text", buf or "_")
+            elif 32 <= key < 127 and len(buf) < 14:
+                buf += chr(key)
+                swarm.set_text("text", buf)
+            continue
         if key in (27, ord("q")):
             break
+        elif key == ord("e"):
+            editing, buf = True, ""
+            swarm.set_text("text", "_")
+            print("اكتب النص ثم اضغط Enter (Backspace للحذف، Esc للإلغاء)")
         elif ord("1") <= key <= ord("8"):
             forced = MODES[key - ord("1")]
         elif key == ord("0"):
@@ -719,11 +822,16 @@ def main():
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--theme", choices=THEME_ORDER, default="emerald")
     ap.add_argument("--fullscreen", action="store_true")
+    ap.add_argument("--text", type=str, default="", help="النص الذي يكتبه السرب بإصبع واحد (يدعم العربية)")
+    ap.add_argument("--love", type=str, default="", help="عبارة قلب اليدين (الافتراضي I LOVE YOU)")
     ap.add_argument("--mouse", action="store_true", help="استخدم الماوس بدل الكاميرا")
     ap.add_argument("--demo", action="store_true", help="عرض تلقائي بدون نافذة")
     ap.add_argument("--record", type=str, default="", help="حفظ العرض التلقائي كفيديو mp4")
     ap.add_argument("--save-frames", type=str, default="", help="بادئة ملفات PNG للعرض التلقائي")
     args = ap.parse_args()
+    global TEXT, LOVE
+    TEXT = args.text or TEXT
+    LOVE = args.love or LOVE
     run_demo(args) if args.demo else run_live(args)
 
 
